@@ -1,0 +1,36 @@
+syntax = "proto3";
+package lock;
+
+service LockService {
+  rpc Acquire   (AcquireRequest)   returns (AcquireResponse);
+  rpc Release   (ReleaseRequest)   returns (ReleaseResponse);
+  rpc KeepAlive (KeepAliveRequest) returns (KeepAliveResponse);
+  rpc TryAcquire(AcquireRequest)   returns (AcquireResponse);
+}
+
+message AcquireRequest {
+  string lock_key   = 1;
+  string owner_id   = 2;
+  uint64 ttl_ms     = 3;
+  uint64 timeout_ms = 4;
+}
+message AcquireResponse {
+  bool   acquired   = 1;
+  string token      = 2;
+  uint64 expires_at = 3;
+}
+
+message ReleaseRequest {
+  string lock_key = 1;
+  string token    = 2;
+}
+message ReleaseResponse { bool released = 1; }
+
+message KeepAliveRequest {
+  string token  = 1;
+  uint64 ttl_ms = 2;
+}
+message KeepAliveResponse {
+  bool   ok         = 1;
+  uint64 expires_at = 2;
+}

@@ -1,0 +1,17 @@
+[package]
+name    = "ferrokv-bench"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "bench"
+path = "src/main.rs"
+
+[dependencies]
+ferrokv-clientSDK     = { path = "../clientSDK" }
+tokio              = { workspace = true }
+anyhow             = { workspace = true }
+tracing            = { workspace = true }
+tracing-subscriber = { workspace = true }
+clap               = { workspace = true }
+hdrhistogram       = { workspace = true }

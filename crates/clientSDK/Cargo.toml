@@ -1,0 +1,14 @@
+[package]
+name    = "ferrokv-clientSDK"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+ferrokv-proto = { path = "../proto" }
+tokio         = { workspace = true }
+tonic         = { workspace = true }
+anyhow        = { workspace = true }
+thiserror     = { workspace = true }
+tracing       = { workspace = true }
+tokio-stream  = { workspace = true }
+hex           = { workspace = true }
